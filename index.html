@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Tarefas Premium</title>
+    <!-- Importação de fonte moderna do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para ícones elegantes nos botões -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Estilos customizados -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Cabeçalho da Aplicação -->
+        <header>
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-square-check"></i>
+                </div>
+                <h1>Lista de Tarefas</h1>
+            </div>
+            <p class="subtitle">Organize sua rotina com elegância e simplicidade</p>
+        </header>
+
+        <!-- Seção de Estatísticas Rápidas -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <span class="stat-label">Total</span>
+                <span id="total-tasks" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Concluídas</span>
+                <span id="completed-tasks" class="stat-value text-success">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Pendentes</span>
+                <span id="pending-tasks" class="stat-value text-warning">0</span>
+            </div>
+        </div>
+
+        <!-- Formulário para Adicionar Tarefa -->
+        <form id="todo-form" class="todo-form">
+            <div class="input-group">
+                <input type="text" id="todo-input" placeholder="O que você precisa fazer hoje?" required
+                    autocomplete="off" maxlength="100">
+                <button type="submit" id="add-btn" class="btn-primary">
+                    <i class="fa-solid fa-plus"></i> Adicionar
+                </button>
+            </div>
+        </form>
+
+        <!-- Filtros de Visualização -->
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all">Todas</button>
+            <button class="filter-btn" data-filter="active">Pendentes</button>
+            <button class="filter-btn" data-filter="completed">Concluídas</button>
+        </div>
+
+        <!-- Lista de Tarefas -->
+        <main class="todo-list-container">
+            <ul id="todo-list" class="todo-list">
+                <!-- As tarefas serão inseridas aqui dinamicamente pelo JavaScript -->
+            </ul>
+
+            <!-- Estado vazio (exibido quando não há tarefas) -->
+            <div id="empty-state" class="empty-state">
+                <div class="empty-icon">
+                    <i class="fa-regular fa-clipboard"></i>
+                </div>
+                <p>Nenhuma tarefa por aqui.</p>
+                <span>Crie uma nova tarefa acima para começar a se organizar!</span>
+            </div>
+        </main>
+
+        <!-- Rodapé / Ações Globais -->
+        <footer class="app-footer">
+            <button id="clear-all-btn" class="btn-secondary">
+                <i class="fa-solid fa-trash-can"></i> Limpar Tudo
+            </button>
+            <p class="copyright">Lista de Tarefas &copy; 2026</p>
+        </footer>
+    </div>
+
+    <!-- Script da Aplicação -->
+    <script src="app.js"></script>
+</body>
+
+</html>
